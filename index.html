@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+</head>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        padding: 3rem;
+        background: 
+            linear-gradient(45deg, #d1d1d1 25%, transparent 25%, transparent 75%, #d1d1d1 75%) 0 0,
+            linear-gradient(45deg, #d1d1d1 25%, transparent 25%, transparent 75%, #d1d1d1 75%) 10px 10px;
+        background-size: 20px 20px;
+        background-color: #ffffff;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    h1,
+    h2,
+    h3 {
+        color: #333;
+    }
+
+    a {
+        color: #0066cc;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+
+    .button {
+        --circle-size: 0.3125rem;
+        --circle-top: calc(50% - 0px);
+        --circle-left: calc(100% - var(--circle-size));
+        display: flex;
+        block-size: 50px;
+        
+        position: relative;
+        border: none;
+        color: black;
+        font-size: 1rem;
+        border-radius: 100vh;
+        background: none;
+        transition: color .3s, background .3s, mask-position;
+        padding: 0;
+
+        span {
+            display: flex;
+            align-items: center;
+            background: greenyellow;
+            transition: inherit;
+
+            padding: .5rem calc(var(--circle-size) + 1rem) .5rem 1rem;
+            mask-image:
+                radial-gradient(circle 2px at var(--circle-left, 50%) var(--circle-top, 50%),
+                    transparent var(--circle-size, 1px),
+                    #000 0);
+            mask-position: right center;
+            mask-repeat: no-repeat;
+            border-top-left-radius: 100vw;
+            border-bottom-left-radius: 100vw;
+
+        }
+
+
+        &::after {
+            content: '';
+            display: block;
+            border: none;
+            background: greenyellow;
+            width: 52px;
+            block-size: 50px;
+            mask-image:
+                url('./arrow.svg'
+                ),
+                radial-gradient(0px at center,
+                    transparent var(--circle-sizae, 0px),
+                    #000 0);
+            mask-composite: exclude;
+            mask-position: 80% center;
+            mask-repeat: no-repeat;
+            background: greenyellow;
+            border-top-right-radius: 100vw;
+            border-bottom-right-radius: 100vw;
+            transition: all .3s;
+        }
+
+        &:hover {
+            --circle-size: 0.875rem;
+            span,
+            &::after {
+                background: green;
+                color: white;
+                mask-position: 200% center;
+            }
+        }
+    }
+</style>
+
+<body>
+    <button class="button">
+        <span>Testovací buttonek</span>
+        <!-- <svg role="none">
+            <mask id="circle">
+              <circle fill="white" cx="100" cy="100" r="100"></circle>
+              <circle fill="black" cx="86%" cy="86%" r="18"></circle>
+            </mask>
+            <g mask="url(#circle)">
+        
+
+              <circle
+                fill="none"
+                cx="100"
+                cy="100"
+                r="200"
+                stroke="rgba(0,0,0,0.1)"
+                stroke-width="2"
+              ></circle>
+            </g>
+          </svg> -->
+    </button>
+</body>
+
+</html>
